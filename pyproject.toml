@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hallederiz_kadir"
+version = "0.1.0"
+description = "LLM call executor on litellm: streaming, error classification, stream guards and output quality checks."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Sakir Cimen" }]
+keywords = ["litellm", "llm", "streaming", "local-llm", "error-handling", "kutai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Framework :: AsyncIO",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "dabidabi @ git+https://github.com/msakirc/dabidabi.git",
+    "dogru_mu_samet @ git+https://github.com/msakirc/dogru-mu-samet.git",
+    "fatih_hoca @ git+https://github.com/msakirc/fatih-hoca.git",
+    "kara_kutu @ git+https://github.com/msakirc/kara-kutu.git",
+    "kuleden_donen_var @ git+https://github.com/msakirc/kuleden-donen-var.git",
+    "litellm>=1.40.0",
+    "yazbunu @ git+https://github.com/msakirc/yazbunu.git",
+]
+
+[project.urls]
+Homepage = "https://github.com/msakirc/hallederiz-kadir"
+Repository = "https://github.com/msakirc/hallederiz-kadir"
+Monorepo = "https://github.com/msakirc/kutai/tree/main/packages/hallederiz_kadir"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+hallederiz_kadir = ["streaming_typos.txt"]
