@@ -1117,7 +1117,9 @@ async def call(
                 _cause = classify_404_cause(raw_result.message or "")
                 try:
                     from src.models.model_registry import get_registry
-                    get_registry().mark_dead(
+                    # *_async: the store write blocks on the SQLite write
+                    # lock — never on the event loop (registry_store contract).
+                    await get_registry().mark_dead_async(
                         model.litellm_name, cause=_cause,
                     )
                 except Exception:
@@ -1182,7 +1184,7 @@ async def call(
                 else:
                     try:
                         from src.models.model_registry import get_registry
-                        get_registry().mark_dead(
+                        await get_registry().mark_dead_async(
                             model.litellm_name, cause="auth", actor="caller",
                         )
                         _get_logger().warning(

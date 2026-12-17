@@ -7,7 +7,7 @@ name = "hallederiz_kadir"
 version = "0.1.0"
 description = "LLM call executor on litellm: streaming, error classification, stream guards and output quality checks."
 readme = "README.md"
-license = "MIT"
+license = "LicenseRef-PolyForm-Strict-1.0.0"
 authors = [{ name = "Sakir Cimen" }]
 keywords = ["litellm", "llm", "streaming", "local-llm", "error-handling", "kutai"]
 classifiers = [
